@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار ITEC-211 — أسئلة الفراغات (اختيار من متعدد)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090e1a;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.09), transparent 38%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .en {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+    .glass-card {
+      background: rgba(19, 27, 49, 0.92);
+      border: 1px solid rgba(51, 65, 99, 0.72);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    .opt-btn {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.7);
+      background-color: rgba(30, 41, 74, 0.95);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .blank-pill {
+      display: inline-block;
+      min-width: 72px;
+      padding: 0 10px;
+      margin: 0 3px;
+      border-bottom: 2px dashed #38bdf8;
+      color: #7dd3fc;
+      text-align: center;
+      font-weight: 600;
+    }
+    .blank-pill.answered-ok {
+      border-bottom: 2px solid #34d399;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: 6px;
+    }
+    .blank-pill.answered-bad {
+      border-bottom: 2px solid #fb7185;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.12);
+      border-radius: 6px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090e1a]/90 backdrop-blur-md">
+    <div class="mx-auto max-w-4xl px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 font-bold text-white shadow-lg shadow-sky-900/40">
+            DB
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold text-white sm:text-lg">اختبار ITEC-211 — أسئلة الفراغات</h1>
+            <p class="text-xs text-slate-400">64 سؤال اختيار من متعدد • تصحيح فوري • نتيجة نهائية</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <div class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 font-semibold text-sky-300">
+            <span id="stat-answered">0</span>/<span id="stat-total">64</span>
+          </div>
+          <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 font-semibold text-emerald-300">
+            صح: <span id="stat-correct">0</span>
+          </div>
+          <div class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 font-semibold text-rose-300">
+            خطأ: <span id="stat-wrong">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+        <div id="progress-bar" class="h-full rounded-full bg-gradient-to-l from-sky-400 via-cyan-400 to-indigo-500 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 py-6 pb-20">
+    <!-- Filter & Controls -->
+    <section class="glass-card mb-6 rounded-2xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="unit-tabs" class="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto pb-1">
+          <!-- Tabs injected by JS -->
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-shuffle" type="button" class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-500/60 hover:text-white">
+            ترتيب عشوائي للأسئلة
+          </button>
+          <button id="btn-show-results" type="button" class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25">
+            عرض النتيجة النهائية
+          </button>
+        </div>
+
+        <button id="btn-reset" type="button" class="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20">
+          إعادة الاختبار
+        </button>
+      </div>
+    </section>
+
+    <!-- Final Score Summary Banner (shown on demand or when all questions answered) -->
+    <section id="results-panel" class="glass-card mb-6 hidden rounded-2xl border-sky-500/40 p-5 sm:p-6">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <span id="grade-badge" class="inline-block rounded-full bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-300">نتيجتك</span>
+          <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+            <span id="res-score">0</span> من <span id="res-total">64</span>
+            <span class="mr-2 text-lg font-bold text-sky-400">(<span id="res-pct">0</span>%)</span>
+          </h2>
+          <p id="res-message" class="mt-1 text-sm text-slate-300"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" class="hidden rounded-xl bg-amber-500/20 px-4 py-2 text-sm font-bold text-amber-200 border border-amber-500/40 transition hover:bg-amber-500/30">
+            مراجعة الأخطاء فقط
+          </button>
+          <button id="btn-close-results" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700">
+            إخفاء
+          </button>
+        </div>
+      </div>
+
+      <!-- Per-Unit Breakdown -->
+      <div id="unit-breakdown" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Breakdown injected by JS -->
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="questions-list" class="space-y-4">
+      <!-- Question cards injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="glass-card hidden rounded-2xl p-8 text-center">
+      <p class="text-lg font-bold text-white">لا توجد أسئلة في هذا القسم حالياً</p>
+      <p class="mt-1 text-sm text-slate-400">جرب اختيار وحدة أخرى أو إعادة ضبط الفلتر.</p>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'itec211_fill_mcq_state_v1';
+
+    const QUESTIONS = [
+      // Midterm Sample Q1.4
+      {
+        id: 1, unit: 'Midterm', source: 'Midterm Sample Q1.4 (i)',
+        q: '_______ level represents the way in which users see the data.',
+        ar: 'المستوى _______ يمثل الطريقة التي يرى بها المستخدمون البيانات.',
+        options: ['Conceptual', 'View', 'Environment', 'Optimal'],
+        answer: 1,
+        exp: 'مستوى العرض (View / External Level) هو المستوى الذي يرى من خلاله كل مستخدم البيانات التي تهمه فقط.'
+      },
+      {
+        id: 2, unit: 'Midterm', source: 'Midterm Sample Q1.4 (ii)',
+        q: '_______ is some part of the real world about which data is stored in a database.',
+        ar: '_______ هو جزء من العالم الحقيقي نُخزّن عنه بيانات في قاعدة البيانات.',
+        options: ['Entity', 'Casual', 'Mini-world', 'Conceptual'],
+        answer: 2,
+        exp: 'العالم المصغر (Mini-world) أو Universe of Discourse هو جزء العالم الحقيقي الذي تمثله قاعدة البيانات.'
+      },
+      {
+        id: 3, unit: 'Midterm', source: 'Midterm Sample Q1.4 (iii)',
+        q: '_______ path is a structure that makes the search for particular database records efficient.',
+        ar: 'مسار _______ هو هيكل يجعل البحث عن سجلات محددة في قاعدة البيانات فعالاً وسريعاً.',
+        options: ['Direct', 'Optimal', 'Access', 'Environment'],
+        answer: 2,
+        exp: 'مسار الوصول (Access Path) مثل الفهارس (Indexes) يسرّع عملية البحث عن السجلات.'
+      },
+      {
+        id: 4, unit: 'Midterm', source: 'Midterm Sample Q1.4 (iv)',
+        q: '_______ represents some property of interest that further describes an entity.',
+        ar: '_______ تمثل خاصية مهمة تصف الكيان بشكل إضافي.',
+        options: ['Attributes', 'Entity', 'View', 'Access'],
+        answer: 0,
+        exp: 'الصفات (Attributes) هي الخصائص التي تصف الكيان مثل الاسم أو العمر أو الرقم الجامعي.'
+      },
+
+      // Unit 1
+      {
+        id: 5, unit: 'Unit 1', source: 'Unit 1 • Slide 1-37 Q3',
+        q: 'The database system contains the database itself along with _______ describing its structure and organization.',
+        ar: 'يحتوي نظام قاعدة البيانات على البيانات نفسها بالإضافة إلى _______ التي تصف بنيتها وتنظيمها.',
+        options: ['transactions', 'metadata', 'tuples', 'constraints only'],
+        answer: 1,
+        exp: 'البيانات الوصفية (Metadata) تُخزن في الفهرس (Catalog) وتصف بنية قاعدة البيانات وقيودها.'
+      },
+      {
+        id: 6, unit: 'Unit 1', source: 'Unit 1 • P.37 Fill Q1',
+        q: 'A _______ is some part of the real world about which data is stored in a database.',
+        ar: 'جزء من العالم الحقيقي نُخزّن عنه بيانات في قاعدة البيانات هو _______.',
+        options: ['schema', 'mini-world', 'catalog', 'buffer'],
+        answer: 1,
+        exp: 'الـ Mini-world هو الجزء المحدد من الواقع الذي نقوم بتخزين بياناته في قاعدة البيانات.'
+      },
+      {
+        id: 7, unit: 'Unit 1', source: 'Unit 1 • P.37 Fill Q2',
+        q: 'The _______ level of database architecture defines the relationships between data elements and structures.',
+        ar: 'المستوى _______ في معمارية قواعد البيانات يحدد العلاقات بين عناصر البيانات وهياكلها.',
+        options: ['physical', 'conceptual', 'casual', 'external'],
+        answer: 1,
+        exp: 'المستوى المفاهيمي (Conceptual Level) يصف هياكل البيانات والعلاقات بينها على مستوى القاعدة ككل.'
+      },
+      {
+        id: 8, unit: 'Unit 1', source: 'Unit 1 • P.37 Fill Q4',
+        q: 'The ability of databases to allow multiple users to access data concurrently while maintaining integrity is called _______.',
+        ar: 'قدرة قواعد البيانات على السماح لعدة مستخدمين بالوصول المتزامن للبيانات مع الحفاظ على سلامتها تُسمى _______.',
+        options: ['data abstraction', 'normalization', 'concurrency control', 'physical independence'],
+        answer: 2,
+        exp: 'التحكم في التزامن (Concurrency Control) يضمن تنفيذ معاملات المستخدمين المتعددة بأمان ودون تعارض.'
+      },
+      {
+        id: 9, unit: 'Unit 1', source: 'Unit 1 • P.37 Fill Q5',
+        q: '_______ users are thoroughly familiar with system capabilities and include scientists, engineers, and business analysts.',
+        ar: 'المستخدمون _______ ملمّون تماماً بإمكانيات النظام ويشملون العلماء والمهندسين ومحللي الأعمال.',
+        options: ['Naive', 'Casual', 'Standalone', 'Sophisticated'],
+        answer: 3,
+        exp: 'المستخدمون المتقدمون (Sophisticated Users) يتفاعلون مع النظام عبر استعلامات معقدة لتلبية احتياجاتهم.'
+      },
+      {
+        id: 10, unit: 'Unit 1', source: 'Unit 1 • P.38 Fill Q6',
+        q: 'System analysts design applications including _______ transactions to meet user requirements.',
+        ar: 'يُصمم محللو النظم تطبيقات تتضمن معاملات _______ لتلبية متطلبات المستخدمين.',
+        options: ['canned', 'ad-hoc', 'derived', 'recursive'],
+        answer: 0,
+        exp: 'المعاملات الجاهزة المبرمجة مسبقاً (Canned Transactions) يستخدمها المستخدمون العاديون (Naive Users).'
+      },
+      {
+        id: 11, unit: 'Unit 1', source: 'Unit 1 • P.38 Fill Q7',
+        q: 'Tool developers design and implement software systems called _______ that facilitate database modeling and monitoring.',
+        ar: 'يصمم مطورو الأدوات أنظمة برمجية تُسمى _______ لتسهيل نمذجة ومراقبة قواعد البيانات.',
+        options: ['schemas', 'tools', 'instances', 'keys'],
+        answer: 1,
+        exp: 'الأدوات (Tools) هي حزم برمجية مساعدة لتصميم النماذج ومراقبة الأداء.'
+      },
+      {
+        id: 12, unit: 'Unit 1', source: 'Unit 1 • P.38 Fill Q8',
+        q: 'One major advantage of using a DBMS is enforcing _______ constraints on the database.',
+        ar: 'من أهم مزايا استخدام نظام إدارة قواعد البيانات فرض قيود _______ على قاعدة البيانات.',
+        options: ['redundancy', 'hardware', 'integrity', 'storage'],
+        answer: 2,
+        exp: 'قيود السلامة (Integrity Constraints) تحافظ على صحة البيانات واتساقها.'
+      },
+      {
+        id: 13, unit: 'Unit 1', source: 'Unit 1 • P.38 Fill Q9',
+        q: 'When there is no need for multiple-user access, it may be better _______ to use a DBMS.',
+        ar: 'عند عدم الحاجة لوصول عدة مستخدمين، قد يكون من الأفضل _______ استخدام DBMS.',
+        options: ['always', 'not', 'mandatory', 'faster'],
+        answer: 1,
+        exp: 'في الأنظمة البسيطة لمستخدم واحد قد لا تكون هناك حاجة للتكلفة الإضافية لـ DBMS.'
+      },
+      {
+        id: 14, unit: 'Unit 1', source: 'Unit 1 • P.38 Fill Q10',
+        q: 'The process of providing storage structures such as _______ helps in efficient query processing.',
+        ar: 'توفير هياكل تخزين مثل _______ يساعد في معالجة الاستعلامات بكفاءة.',
+        options: ['indexes', 'views', 'entities', 'triggers'],
+        answer: 0,
+        exp: 'الفهارس (Indexes) تسرّع البحث ومعالجة الاستعلامات داخل القاعدة.'
+      },
+
+      // Unit 2
+      {
+        id: 15, unit: 'Unit 2', source: 'Unit 2 • P.86 Q4',
+        q: 'The database schema is the skeleton of the database, while the _______ is a snapshot at a given time.',
+        ar: 'مخطط قاعدة البيانات هو الهيكل الثابت لها، بينما _______ هو لقطة للبيانات في لحظة زمنية معينة.',
+        options: ['data model', 'database state', 'schema diagram', 'catalog'],
+        answer: 1,
+        exp: 'حالة قاعدة البيانات (Database State / Snapshot / Instance) هي البيانات الفعلية الموجودة في لحظة محددة.'
+      },
+      {
+        id: 16, unit: 'Unit 2', source: 'Unit 2 • P.86 Fill Q1',
+        q: 'A _______ is a collection of concepts used to describe the structure of a database.',
+        ar: '_______ هو مجموعة من المفاهيم المستخدمة لوصف بنية قاعدة البيانات.',
+        options: ['data model', 'query', 'transaction', 'utility'],
+        answer: 0,
+        exp: 'نموذج البيانات (Data Model) هو مجموعة المفاهيم التي تصف بنية قاعدة البيانات وقيودها وعملياتها.'
+      },
+      {
+        id: 17, unit: 'Unit 2', source: 'Unit 2 • P.86 Fill Q2',
+        q: 'An _______ is a structure that makes searching for particular database records efficient.',
+        ar: '_______ هو هيكل يجعل البحث عن سجلات محددة في قاعدة البيانات فعالاً وسريعاً.',
+        options: ['entity', 'access path', 'external view', 'attribute'],
+        answer: 1,
+        exp: 'مسار الوصول (Access Path) يحسّن كفاءة البحث عن السجلات.'
+      },
+      {
+        id: 18, unit: 'Unit 2', source: 'Unit 2 • P.86 Fill Q3',
+        q: 'A displayed schema is called a _______.',
+        ar: 'يُسمى المخطط المعروض بصرياً _______.',
+        options: ['schema diagram', 'database state', 'tuple', 'relation'],
+        answer: 0,
+        exp: 'مخطط الرسم (Schema Diagram) هو التمثيل المرئي لبنية قاعدة البيانات.'
+      },
+      {
+        id: 19, unit: 'Unit 2', source: 'Unit 2 • P.86 Fill Q5',
+        q: 'The _______ schema describes the structure of the whole database, hiding physical storage details.',
+        ar: 'المخطط _______ يصف بنية قاعدة البيانات بالكامل مع إخفاء تفاصيل التخزين المادي.',
+        options: ['internal', 'external', 'conceptual', 'hardware'],
+        answer: 2,
+        exp: 'المخطط المفاهيمي (Conceptual Schema) يخفي تفاصيل التخزين المادي ويركز على الكيانات والعلاقات والقيود.'
+      },
+      {
+        id: 20, unit: 'Unit 2', source: 'Unit 2 • P.87 Fill Q6',
+        q: 'The capacity to change the internal schema without affecting the conceptual schema is called _______.',
+        ar: 'القدرة على تغيير المخطط الداخلي دون التأثير على المخطط المفاهيمي تُسمى _______.',
+        options: ['logical data independence', 'physical data independence', 'referential integrity', 'normalization'],
+        answer: 1,
+        exp: 'استقلال البيانات المادي (Physical Data Independence) يسمح بتعديل التخزين الداخلي دون تغيير المستوى المفاهيمي.'
+      },
+      {
+        id: 21, unit: 'Unit 2', source: 'Unit 2 • P.87 Fill Q7',
+        q: 'The language used to define internal and external schemas is called _______.',
+        ar: 'اللغتان المستخدمتان لتعريف المخططين الداخلي والخارجي تُسميان _______.',
+        options: ['DML and DCL', 'SQL and RA', 'SDL and VDL', 'DDL and DML'],
+        answer: 2,
+        exp: 'SDL لتعريف المخطط الداخلي (Storage)، وVDL لتعريف المخطط الخارجي (View).'
+      },
+      {
+        id: 22, unit: 'Unit 2', source: 'Unit 2 • P.87 Fill Q8',
+        q: 'Languages like SQL are called _______ because they specify what data to retrieve, not how.',
+        ar: 'تُسمى لغات مثل SQL لغات _______ لأنها تحدد ماذا نريد استرجاعه وليس كيف.',
+        options: ['procedural', 'non-procedural (declarative)', 'low-level', 'assembly'],
+        answer: 1,
+        exp: 'اللغات غير الإجرائية / التصريحية (Non-procedural / Declarative) تركز على النتيجة المطلوبة وليس خطوات التنفيذ.'
+      },
+      {
+        id: 23, unit: 'Unit 2', source: 'Unit 2 • P.87 Fill Q9',
+        q: 'The utility that monitors database usage and provides statistics to the DBA is called _______.',
+        ar: 'الأداة المساعدة التي تراقب استخدام قاعدة البيانات وتقدم إحصاءات لمدير قاعدة البيانات تُسمى _______.',
+        options: ['loading', 'backup', 'performance monitoring', 'file reorganization'],
+        answer: 2,
+        exp: 'أداة مراقبة الأداء (Performance Monitoring) تساعد مدير القاعدة (DBA) في تحسين الكفاءة.'
+      },
+      {
+        id: 24, unit: 'Unit 2', source: 'Unit 2 • P.87 Fill Q10',
+        q: 'Loading data stored in files into a database is done using a _______ utility.',
+        ar: 'يتم تحميل البيانات المخزنة في ملفات إلى قاعدة البيانات باستخدام أداة _______.',
+        options: ['loading', 'monitoring', 'indexing', 'compilation'],
+        answer: 0,
+        exp: 'أداة التحميل (Loading Utility) تُستخدم لنقل البيانات من ملفات خارجية إلى قاعدة البيانات.'
+      },
+
+      // Unit 3
+      {
+        id: 25, unit: 'Unit 3', source: 'Unit 3 • P.136 Q3',
+        q: 'A weak entity must participate in an _______ relationship with an owner entity.',
+        ar: 'يجب أن يشارك الكيان الضعيف في علاقة _______ مع الكيان المالك.',
+        options: ['recursive', 'identifying', 'ternary', 'partial'],
+        answer: 1,
+        exp: 'الكيان الضعيف يعتمد على الكيان المالك عبر علاقة معرّفة (Identifying Relationship) تُرسم بمعين مزدوج.'
+      },
+      {
+        id: 26, unit: 'Unit 3', source: 'Unit 3 • P.136 Fill Q1',
+        q: 'An _______ represents a real-world object or concept in the ER model.',
+        ar: 'يمثل _______ كائناً أو مفهوماً من العالم الحقيقي في نموذج ER.',
+        options: ['entity', 'attribute', 'domain', 'degree'],
+        answer: 0,
+        exp: 'الكيان (Entity) هو أي شيء أو كائن في العالم الحقيقي له وجود مستقل.'
+      },
+      {
+        id: 27, unit: 'Unit 3', source: 'Unit 3 • P.136 Fill Q2',
+        q: 'A _______ defines a collection of entities that have the same attributes.',
+        ar: 'يعرّف _______ مجموعة من الكيانات التي تشترك في نفس الصفات.',
+        options: ['relationship', 'entity type', 'composite key', 'tuple'],
+        answer: 1,
+        exp: 'نوع الكيان (Entity Type) يجمع الكيانات المتشابهة في الصفات مثل EMPLOYEE.'
+      },
+      {
+        id: 28, unit: 'Unit 3', source: 'Unit 3 • P.136 Fill Q4',
+        q: 'A set of values that can be assigned to an attribute is called its _______.',
+        ar: 'مجموعة القيم المسموح بإسنادها لصفة معينة تُسمى _______.',
+        options: ['degree', 'cardinality', 'domain', 'schema'],
+        answer: 2,
+        exp: 'المجال (Domain / Value Set) يحدد القيم المسموح بها لكل صفة.'
+      },
+      {
+        id: 29, unit: 'Unit 3', source: 'Unit 3 • P.136 Fill Q5',
+        q: 'Attributes whose values are directly stored in the database are called _______ attributes.',
+        ar: 'الصفات التي تُخزّن قيمها مباشرة في قاعدة البيانات تُسمى صفات _______.',
+        options: ['derived', 'stored', 'multivalued', 'composite'],
+        answer: 1,
+        exp: 'الصفة المخزنة (Stored Attribute) تُحفظ قيمتها فعلياً مثل تاريخ الميلاد (Birth_Date).'
+      },
+      {
+        id: 30, unit: 'Unit 3', source: 'Unit 3 • P.137 Fill Q6',
+        q: 'An attribute that can be subdivided into smaller parts is called a _______ attribute.',
+        ar: 'الصفة التي يمكن تقسيمها إلى أجزاء أصغر تُسمى صفة _______.',
+        options: ['simple', 'atomic', 'composite', 'derived'],
+        answer: 2,
+        exp: 'الصفة المركبة (Composite Attribute) مثل Name التي تنقسم إلى Fname وMinit وLname.'
+      },
+      {
+        id: 31, unit: 'Unit 3', source: 'Unit 3 • P.137 Fill Q7',
+        q: 'A relationship type with degree two is called _______.',
+        ar: 'نوع العلاقة من الدرجة الثانية (كيانان مشاركان) يُسمى _______.',
+        options: ['unary', 'binary', 'ternary', 'n-ary'],
+        answer: 1,
+        exp: 'العلاقة الثنائية (Binary Relationship) تربط بين نوعَي كيانين.'
+      },
+      {
+        id: 32, unit: 'Unit 3', source: 'Unit 3 • P.137 Fill Q8',
+        q: 'In a recursive relationship, the same entity type participates in _______ roles.',
+        ar: 'في العلاقة التكرارية (الذاتية)، يشارك نفس نوع الكيان بأدوار _______.',
+        options: ['identical', 'different', 'no', 'external'],
+        answer: 1,
+        exp: 'مثال: علاقة SUPERVISION على كيان EMPLOYEE حيث يشارك بأدوار مختلفة (Supervisor / Supervisee).'
+      },
+      {
+        id: 33, unit: 'Unit 3', source: 'Unit 3 • P.137 Fill Q9',
+        q: 'The maximum number of instances of one entity associated with another is called _______.',
+        ar: 'الحد الأقصى لعدد حالات كيان واحد المرتبطة بكيان آخر يُسمى _______.',
+        options: ['degree', 'domain', 'cardinality ratio', 'participation'],
+        answer: 2,
+        exp: 'نسبة التعددية (Cardinality Ratio) تحدد الحد الأقصى للمشاركة مثل 1:1 أو 1:N أو M:N.'
+      },
+      {
+        id: 34, unit: 'Unit 3', source: 'Unit 3 • P.137 Fill Q10',
+        q: 'In ER diagrams, primary keys are usually shown as _______.',
+        ar: 'في مخططات ER، تُعرض المفاتيح الأساسية عادةً بشكل _______.',
+        options: ['dashed ovals', 'double rectangles', 'underlined', 'diamonds'],
+        answer: 2,
+        exp: 'المفتاح الأساسي يُرسم بوضع خط أسفل اسم الصفة داخل الشكل البيضاوي.'
+      },
+
+      // Unit 4
+      {
+        id: 35, unit: 'Unit 4', source: 'Unit 4 • P.182 Q7',
+        q: 'The _______ integrity rule states that primary key attributes cannot have null values.',
+        ar: 'قاعدة سلامة _______ تنص على أن صفات المفتاح الأساسي لا يمكن أن تكون فارغة (NULL).',
+        options: ['domain', 'entity', 'referential', 'key'],
+        answer: 1,
+        exp: 'قيد سلامة الكيان (Entity Integrity Constraint) يمنع قيمة NULL في المفتاح الأساسي.'
+      },
+      {
+        id: 36, unit: 'Unit 4', source: 'Unit 4 • P.181 Fill Q1',
+        q: 'A _______ is an ordered set of values.',
+        ar: '_______ هو مجموعة مرتبة من القيم (الصف).',
+        options: ['tuple', 'attribute', 'domain', 'schema'],
+        answer: 0,
+        exp: 'الـ Tuple (الصف / السجل) يمثل مجموعة مرتبة من القيم في العلاقة.'
+      },
+      {
+        id: 37, unit: 'Unit 4', source: 'Unit 4 • P.181 Fill Q2',
+        q: 'A column header in a relation is called an _______.',
+        ar: 'عنوان العمود في العلاقة (الجدول) يُسمى _______.',
+        options: ['tuple', 'instance', 'attribute', 'index'],
+        answer: 2,
+        exp: 'رأس العمود في النموذج العلائقي يُسمى الصفة (Attribute).'
+      },
+      {
+        id: 38, unit: 'Unit 4', source: 'Unit 4 • P.181 Fill Q3',
+        q: 'The schema of a relation is denoted as R(A1, A2, ...An) and is called a _______.',
+        ar: 'يُرمز لمخطط العلاقة بـ R(A1, A2, ...An) ويُسمى _______.',
+        options: ['relation state', 'relation schema', 'foreign key', 'domain'],
+        answer: 1,
+        exp: 'مخطط العلاقة (Relation Schema) يحدد اسم الجدول وقائمة صفاته.'
+      },
+      {
+        id: 39, unit: 'Unit 4', source: 'Unit 4 • P.181 Fill Q4',
+        q: 'A _______ key is chosen from candidate keys as the main identifier.',
+        ar: 'المفتاح _______ يُختار من المفاتيح المرشحة ليكون المعرّف الرئيسي للجدول.',
+        options: ['foreign', 'primary', 'secondary', 'partial'],
+        answer: 1,
+        exp: 'المفتاح الأساسي (Primary Key) هو أحد المفاتيح المرشحة ويُختار لتمييز كل صف.'
+      },
+      {
+        id: 40, unit: 'Unit 4', source: 'Unit 4 • P.181 Fill Q5',
+        q: 'A key consisting of more than one attribute is called a _______ key.',
+        ar: 'المفتاح المكون من أكثر من صفة (عمود) يُسمى مفتاحاً _______.',
+        options: ['simple', 'foreign', 'composite', 'surrogate'],
+        answer: 2,
+        exp: 'المفتاح المركب (Composite Key) يتألف من عمودين أو أكثر معاً.'
+      },
+      {
+        id: 41, unit: 'Unit 4', source: 'Unit 4 • P.182 Fill Q6',
+        q: 'A _______ key refers to the primary key of another table.',
+        ar: 'المفتاح _______ يشير إلى المفتاح الأساسي لجدول آخر.',
+        options: ['primary', 'foreign', 'candidate', 'unique'],
+        answer: 1,
+        exp: 'المفتاح الأجنبي (Foreign Key) يربط صفوف جدول بمفتاح أساسي في جدول آخر.'
+      },
+      {
+        id: 42, unit: 'Unit 4', source: 'Unit 4 • P.182 Fill Q8',
+        q: 'The _______ integrity constraint enforces consistency between related tables.',
+        ar: 'قيد السلامة _______ يفرض الاتساق بين الجداول المرتبطة.',
+        options: ['domain', 'entity', 'referential', 'atomic'],
+        answer: 2,
+        exp: 'قيد السلامة المرجعية (Referential Integrity) يضمن صحة الإشارات عبر المفاتيح الأجنبية.'
+      },
+      {
+        id: 43, unit: 'Unit 4', source: 'Unit 4 • P.182 Fill Q9',
+        q: 'A _______ key is a set of one or more keys that uniquely identify a record.',
+        ar: 'المفتاح _______ هو مجموعة من صفة أو أكثر تميز كل سجل بشكل فريد.',
+        options: ['foreign', 'super', 'partial', 'weak'],
+        answer: 1,
+        exp: 'المفتاح الفائق (Super Key) هو أي مجموعة صفات تميز السجل بشكل فريد.'
+      },
+      {
+        id: 44, unit: 'Unit 4', source: 'Unit 4 • P.182 Fill Q10',
+        q: 'A _______ key ensures values in a column are unique across rows.',
+        ar: 'المفتاح _______ يضمن عدم تكرار القيم في العمود عبر الصفوف.',
+        options: ['foreign', 'unique', 'partial', 'composite'],
+        answer: 1,
+        exp: 'المفتاح الفريد (Unique Key) يمنع تكرار القيم داخل العمود.'
+      },
+
+      // Unit 5
+      {
+        id: 45, unit: 'Unit 5', source: 'Unit 5 • P.211 Q5',
+        q: 'Two relations are said to be _______ compatible if they have the same number of attributes and domains.',
+        ar: 'يُقال إن علاقتين متوافقتان للـ _______ إذا كان لهما نفس عدد الصفات والمجالات.',
+        options: ['join', 'union', 'key', 'schema'],
+        answer: 1,
+        exp: 'التوافق للاتحاد (Union Compatible) شرط ضروري لعمليات ∪ و ∩ و −.'
+      },
+      {
+        id: 46, unit: 'Unit 5', source: 'Unit 5 • P.211 Fill Q1',
+        q: 'The SELECT operation in relational algebra is denoted by the symbol _______.',
+        ar: 'يُرمز لعملية الاختيار (SELECT) في الجبر العلائقي بالرمز _______.',
+        options: ['π (pi)', 'σ (sigma)', 'ρ (rho)', '×'],
+        answer: 1,
+        exp: 'الرمز σ (Sigma) يُستخدم لاختيار الصفوف (SELECT) وفق شرط محدد.'
+      },
+      {
+        id: 47, unit: 'Unit 5', source: 'Unit 5 • P.211 Fill Q2',
+        q: 'The PROJECT operation in relational algebra is denoted by the symbol _______.',
+        ar: 'يُرمز لعملية الإسقاط (PROJECT) في الجبر العلائقي بالرمز _______.',
+        options: ['π (pi)', 'σ (sigma)', '∪', '∩'],
+        answer: 0,
+        exp: 'الرمز π (Pi) يُستخدم لإسقاط الأعمدة (PROJECT).'
+      },
+      {
+        id: 48, unit: 'Unit 5', source: 'Unit 5 • P.211 Fill Q3',
+        q: "The operation that corresponds to SQL's WHERE clause is _______.",
+        ar: 'العملية التي تقابل جملة WHERE في SQL هي _______.',
+        options: ['PROJECT', 'UNION', 'SELECT', 'CARTESIAN PRODUCT'],
+        answer: 2,
+        exp: 'عملية SELECT (σ) تقابل شرط WHERE لأنها تصفّي الصفوف.'
+      },
+      {
+        id: 49, unit: 'Unit 5', source: 'Unit 5 • P.211 Fill Q4',
+        q: "The operation that corresponds to SQL's SELECT DISTINCT clause is _______.",
+        ar: 'العملية التي تقابل جملة SELECT DISTINCT في SQL هي _______.',
+        options: ['SELECT', 'PROJECT', 'INTERSECTION', 'SET DIFFERENCE'],
+        answer: 1,
+        exp: 'عملية PROJECT (π) تختار أعمدة محددة وتزيل الصفوف المكررة تلقائياً.'
+      },
+      {
+        id: 50, unit: 'Unit 5', source: 'Unit 5 • P.212 Fill Q6',
+        q: 'The result of a _______ operation includes all tuples in both relations without duplicates.',
+        ar: 'نتيجة عملية _______ تشمل جميع الصفوف في كلا الجدولين دون تكرار.',
+        options: ['INTERSECTION', 'SET DIFFERENCE', 'UNION', 'CARTESIAN PRODUCT'],
+        answer: 2,
+        exp: 'عملية الاتحاد UNION (∪) تجمع الصفوف من العلاقتين مع إزالة التكرار.'
+      },
+      {
+        id: 51, unit: 'Unit 5', source: 'Unit 5 • P.212 Fill Q7',
+        q: 'The _______ operation returns tuples present in both relations.',
+        ar: 'عملية _______ تُرجع الصفوف المشتركة الموجودة في كلا الجدولين.',
+        options: ['UNION', 'INTERSECTION', 'SET DIFFERENCE', 'SELECT'],
+        answer: 1,
+        exp: 'عملية التقاطع INTERSECTION (∩) تُرجع الصفوف المشتركة فقط.'
+      },
+      {
+        id: 52, unit: 'Unit 5', source: 'Unit 5 • P.212 Fill Q8',
+        q: 'The _______ operation returns tuples in one relation but not in the other.',
+        ar: 'عملية _______ تُرجع الصفوف الموجودة في جدول وغير الموجودة في الآخر.',
+        options: ['UNION', 'INTERSECTION', 'SET DIFFERENCE', 'PROJECT'],
+        answer: 2,
+        exp: 'عملية الفرق SET DIFFERENCE (−) تُرجع الصفوف الموجودة في الأول وليست في الثاني.'
+      },
+      {
+        id: 53, unit: 'Unit 5', source: 'Unit 5 • P.212 Fill Q9',
+        q: 'The _______ product is also known as the cross join.',
+        ar: 'الجداء _______ يُعرف أيضاً بالربط التصالبي (Cross Join).',
+        options: ['Natural', 'Cartesian', 'Inner', 'Outer'],
+        answer: 1,
+        exp: 'الجداء الديكارتي Cartesian Product (×) يدمج كل صف من الأول مع كل صف من الثاني.'
+      },
+      {
+        id: 54, unit: 'Unit 5', source: 'Unit 5 • P.212 Fill Q10',
+        q: 'Relational algebra provides a _______ language for specifying queries.',
+        ar: 'يوفر الجبر العلائقي لغة _______ لصياغة الاستعلامات.',
+        options: ['non-procedural', 'procedural', 'markup', 'object-oriented'],
+        answer: 1,
+        exp: 'الجبر العلائقي لغة إجرائية (Procedural) توضح خطوات وترتيب تنفيذ الاستعلام.'
+      },
+
+      // Unit 6
+      {
+        id: 55, unit: 'Unit 6', source: 'Unit 6 • P.241 Q5',
+        q: 'The primary key for a relation in 2NF must eliminate _______ dependencies.',
+        ar: 'في الصيغة الطبيعية الثانية (2NF) يجب إزالة التبعيات _______.',
+        options: ['transitive', 'partial', 'multi-valued', 'trivial'],
+        answer: 1,
+        exp: '2NF تمنع التبعية الجزئية (Partial Dependency) على جزء من المفتاح المركب.'
+      },
+      {
+        id: 56, unit: 'Unit 6', source: 'Unit 6 • P.241 Fill Q1',
+        q: 'A _______ dependency exists when one attribute uniquely determines another.',
+        ar: 'توجد تبعية _______ عندما تحدد صفة واحدة صفة أخرى بشكل فريد.',
+        options: ['multi-valued', 'functional', 'partial', 'join'],
+        answer: 1,
+        exp: 'التبعية الوظيفية (Functional Dependency) تُكتب X → Y.'
+      },
+      {
+        id: 57, unit: 'Unit 6', source: 'Unit 6 • P.241 Fill Q2',
+        q: 'If A → B and B → C, then A → C is a _______ dependency.',
+        ar: 'إذا كان A → B وB → C فإن A → C تُسمى تبعية _______.',
+        options: ['partial', 'multi-valued', 'transitive', 'full'],
+        answer: 2,
+        exp: 'التبعية المتعدية (Transitive Dependency) تظهر عبر صفة غير مفتاحية وسيطة.'
+      },
+      {
+        id: 58, unit: 'Unit 6', source: 'Unit 6 • P.241 Fill Q3',
+        q: 'The process of organizing data to reduce redundancy is called _______.',
+        ar: 'عملية تنظيم البيانات لتقليل التكرار تُسمى _______.',
+        options: ['indexing', 'normalization', 'denormalization', 'abstraction'],
+        answer: 1,
+        exp: 'التطبيع (Normalization) يقلل التكرار ويحسّن اتساق التصميم.'
+      },
+      {
+        id: 59, unit: 'Unit 6', source: 'Unit 6 • P.241 Fill Q4',
+        q: 'In 1NF, each column must contain _______ values.',
+        ar: 'في الصيغة الطبيعية الأولى (1NF)، يجب أن يحتوي كل عمود على قيم _______.',
+        options: ['multivalued', 'composite', 'atomic', 'null'],
+        answer: 2,
+        exp: '1NF تشترط أن تكون جميع القيم ذرية (Atomic) غير قابلة للتقسيم.'
+      },
+      {
+        id: 60, unit: 'Unit 6', source: 'Unit 6 • P.242 Fill Q6',
+        q: 'In 3NF, there must not be any _______ dependencies.',
+        ar: 'في الصيغة الطبيعية الثالثة (3NF)، يجب ألا توجد أي تبعيات _______.',
+        options: ['functional', 'transitive', 'full', 'atomic'],
+        answer: 1,
+        exp: '3NF تشترط تحقق 2NF مع إزالة أي تبعية متعدية (Transitive Dependency).'
+      },
+      {
+        id: 61, unit: 'Unit 6', source: 'Unit 6 • P.242 Fill Q7',
+        q: 'A stronger form of 3NF is called _______.',
+        ar: 'الصيغة الأقوى من 3NF تُسمى _______.',
+        options: ['1NF', '2NF', 'BCNF', '4NF'],
+        answer: 2,
+        exp: 'BCNF (Boyce-Codd Normal Form) هي نسخة أقوى من 3NF.'
+      },
+      {
+        id: 62, unit: 'Unit 6', source: 'Unit 6 • P.242 Fill Q8',
+        q: 'The normal form that deals with multi-valued dependencies is _______.',
+        ar: 'الصيغة الطبيعية التي تعالج التبعيات متعددة القيم هي _______.',
+        options: ['2NF', '3NF', 'BCNF', '4NF'],
+        answer: 3,
+        exp: '4NF تعالج التبعيات متعددة القيم (Multi-valued Dependencies).'
+      },
+      {
+        id: 63, unit: 'Unit 6', source: 'Unit 6 • P.242 Fill Q9',
+        q: 'The process of combining tables to improve performance is called _______.',
+        ar: 'عملية دمج الجداول لتحسين الأداء وسرعة الاسترجاع تُسمى _______.',
+        options: ['normalization', 'denormalization', 'decomposition', 'projection'],
+        answer: 1,
+        exp: 'فك التطبيع (Denormalization) يدمج جداول لتحسين سرعة القراءة عند الحاجة.'
+      },
+      {
+        id: 64, unit: 'Unit 6', source: 'Unit 6 • P.242 Fill Q10',
+        q: 'Normalization helps to avoid _______ anomalies in databases.',
+        ar: 'يساعد التطبيع في تجنب شذوذات _______ في قواعد البيانات.',
+        options: ['update', 'syntax', 'hardware', 'network'],
+        answer: 0,
+        exp: 'التطبيع يمنع شذوذات التحديث (Update Anomalies: الإدراج والحذف والتعديل).'
+      }
+    ];
+
+    const UNITS = ['All', 'Midterm', 'Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5', 'Unit 6', 'Wrong'];
+    const UNIT_LABELS = {
+      All: 'الكل',
+      Midterm: 'الميدتيرم',
+      'Unit 1': 'الوحدة 1',
+      'Unit 2': 'الوحدة 2',
+      'Unit 3': 'الوحدة 3',
+      'Unit 4': 'الوحدة 4',
+      'Unit 5': 'الوحدة 5',
+      'Unit 6': 'الوحدة 6',
+      Wrong: 'الأخطاء فقط'
+    };
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    let state = {
+      answers: {}, // { [questionId]: selectedIndex }
+      filter: 'All',
+      order: QUESTIONS.map(q => q.id),
+      shuffled: false,
+      showResults: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.answers = parsed.answers || {};
+          state.filter = UNITS.includes(parsed.filter) ? parsed.filter : 'All';
+          state.order = Array.isArray(parsed.order) && parsed.order.length === QUESTIONS.length
+            ? parsed.order
+            : QUESTIONS.map(q => q.id);
+          state.shuffled = Boolean(parsed.shuffled);
+        }
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          filter: state.filter,
+          order: state.order,
+          shuffled: state.shuffled
+        }));
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatQuestionWithBlank(qObj, selectedIdx, correctIdx) {
+      const escaped = escapeHtml(qObj.q);
+      if (selectedIdx === undefined) {
+        return escaped.replace('_______', '<span class="blank-pill">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+      }
+      const isOk = selectedIdx === correctIdx;
+      const cls = isOk ? 'answered-ok' : 'answered-bad';
+      const val = escapeHtml(qObj.options[selectedIdx] || '');
+      return escaped.replace('_______', `<span class="blank-pill ${cls}">${val}</span>`);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of QUESTIONS) {
+        const sel = state.answers[q.id];
+        if (sel !== undefined) {
+          if (sel === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      return { total: QUESTIONS.length, answered: correct + wrong, correct, wrong };
+    }
+
+    function renderStats() {
+      const { total, answered, correct, wrong } = getCounts();
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const shuffleBtn = document.getElementById('btn-shuffle');
+      shuffleBtn.textContent = state.shuffled ? 'إعادة الترتيب الأصلي' : 'ترتيب عشوائي للأسئلة';
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('unit-tabs');
+      const { wrong } = getCounts();
+      wrap.innerHTML = UNITS.map(u => {
+        let count = 0;
+        if (u === 'All') count = QUESTIONS.length;
+        else if (u === 'Wrong') count = wrong;
+        else count = QUESTIONS.filter(q => q.unit === u).length;
+
+        const active = state.filter === u;
+        const base = 'whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition border';
+        const activeCls = u === 'Wrong'
+          ? 'border-rose-500/70 bg-rose-500/20 text-rose-200'
+          : 'border-sky-400/70 bg-sky-500/20 text-sky-200';
+        const idleCls = 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-slate-500 hover:text-white';
+        return `<button type="button" data-unit="${u}" class="${base} ${active ? activeCls : idleCls}">${UNIT_LABELS[u]} <span class="opacity-75">(${count})</span></button>`;
+      }).join('');
+
+      wrap.querySelectorAll('button[data-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.getAttribute('data-unit');
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function getVisibleQuestions() {
+      const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+      const ordered = state.order.map(id => byId.get(id)).filter(Boolean);
+      if (state.filter === 'All') return ordered;
+      if (state.filter === 'Wrong') {
+        return ordered.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+      }
+      return ordered.filter(q => q.unit === state.filter);
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById('questions-list');
+      const empty = document.getElementById('empty-state');
+      const items = getVisibleQuestions();
+
+      if (!items.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.innerHTML = items.map((q) => {
+        const sel = state.answers[q.id];
+        const answered = sel !== undefined;
+        const isCorrect = answered && sel === q.answer;
+        const cardBorder = !answered
+          ? 'border-slate-700/75'
+          : isCorrect
+            ? 'border-emerald-500/50'
+            : 'border-rose-500/50';
+
+        const qHtml = formatQuestionWithBlank(q, sel, q.answer);
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = 'opt-btn flex w-full items-center gap-3 rounded-xl border border-slate-700/80 bg-slate-900/75 px-3.5 py-2.5 text-left text-sm text-slate-200';
+          let badgeCls = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-300';
+          let statusIcon = '';
+
+          if (answered) {
+            if (idx === q.answer) {
+              cls = 'flex w-full items-center gap-3 rounded-xl border border-emerald-500/70 bg-emerald-500/15 px-3.5 py-2.5 text-left text-sm font-semibold text-emerald-100';
+              badgeCls = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-xs font-bold text-slate-950';
+              statusIcon = '<span class="ml-auto text-xs font-bold text-emerald-300">✓ صحيحة</span>';
+            } else if (idx === sel && sel !== q.answer) {
+              cls = 'flex w-full items-center gap-3 rounded-xl border border-rose-500/70 bg-rose-500/15 px-3.5 py-2.5 text-left text-sm font-semibold text-rose-100';
+              badgeCls = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-500 text-xs font-bold text-white';
+              statusIcon = '<span class="ml-auto text-xs font-bold text-rose-300">✗ اختيارك</span>';
+            } else {
+              cls = 'flex w-full items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/40 px-3.5 py-2.5 text-left text-sm text-slate-500';
+              badgeCls = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-slate-600';
+            }
+          }
+
+          return `
+            <button type="button" class="${cls} en" data-qid="${q.id}" data-oidx="${idx}" ${answered ? 'disabled' : ''}>
+              <span class="${badgeCls}">${LETTERS[idx]}</span>
+              <span class="break-words">${escapeHtml(opt)}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = answered ? `
+          <div class="mt-3 rounded-xl border ${isCorrect ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-100' : 'border-rose-500/30 bg-rose-500/10 text-rose-100'} px-3.5 py-2.5 text-xs sm:text-sm">
+            <span class="font-bold">${isCorrect ? 'إجابة ممتازة!' : `الإجابة الصحيحة هي (${LETTERS[q.answer]}) ${escapeHtml(q.options[q.answer])}.`}</span>
+            <span class="mr-1 text-slate-200">${escapeHtml(q.exp)}</span>
+          </div>
+        ` : '';
+
+        return `
+          <article class="glass-card rounded-2xl border ${cardBorder} p-4 sm:p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg bg-sky-500/15 px-2.5 py-1 text-xs font-bold text-sky-300">سؤال #${q.id}</span>
+                <span class="en rounded-lg border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-[11px] font-medium text-slate-300">${escapeHtml(q.source)}</span>
+              </div>
+              ${answered ? `<span class="text-xs font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${isCorrect ? 'صحيح' : 'خطأ'}</span>` : ''}
+            </div>
+
+            <p class="en text-base font-semibold leading-relaxed text-white sm:text-[17px]">${qHtml}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${escapeHtml(q.ar)}</p>
+
+            <div dir="ltr" class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              ${optsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button[data-qid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.getAttribute('data-qid'));
+          const oidx = Number(btn.getAttribute('data-oidx'));
+          if (state.answers[qid] !== undefined) return;
+          state.answers[qid] = oidx;
+          saveState();
+          const { answered, total } = getCounts();
+          if (answered === total) {
+            state.showResults = true;
+          }
+          renderAll();
+          if (answered === total) {
+            document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    function renderResults() {
+      const panel = document.getElementById('results-panel');
+      if (!state.showResults) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+
+      const { total, answered, correct, wrong } = getCounts();
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('res-score').textContent = correct;
+      document.getElementById('res-total').textContent = total;
+      document.getElementById('res-pct').textContent = pct;
+
+      const badge = document.getElementById('grade-badge');
+      const msg = document.getElementById('res-message');
+      if (answered === 0) {
+        badge.textContent = 'لم تبدأ بعد';
+        msg.textContent = 'جاوب على الأسئلة بالأسفل لتظهر لك نتيجتك الفورية وتقييم كل وحدة.';
+      } else if (pct >= 90) {
+        badge.textContent = 'ممتاز مرتفع (A+)';
+        msg.textContent = 'أداء رائع جداً! جاهز للفاينل بإذن الله.';
+      } else if (pct >= 80) {
+        badge.textContent = 'جيد جداً (B+)';
+        msg.textContent = 'مستوى قوي، راجع الأخطاء البسيطة عشان تضمن الفل مارك.';
+      } else if (pct >= 65) {
+        badge.textContent = 'جيد (C)';
+        msg.textContent = 'بداية طيبة، ركّز على الوحدات اللي فيها أخطاء أكثر.';
+      } else {
+        badge.textContent = 'تحتاج مراجعة إضافية';
+        msg.textContent = `أجبت على ${answered} من ${total}. اضغط "مراجعة الأخطاء فقط" لتثبيت المصطلحات.`;
+      }
+
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (wrong > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `مراجعة الأخطاء فقط (${wrong})`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      const breakdownUnits = ['Midterm', 'Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5', 'Unit 6'];
+      document.getElementById('unit-breakdown').innerHTML = breakdownUnits.map(u => {
+        const uQs = QUESTIONS.filter(q => q.unit === u);
+        const uCorrect = uQs.filter(q => state.answers[q.id] === q.answer).length;
+        const uAnswered = uQs.filter(q => state.answers[q.id] !== undefined).length;
+        const uPct = uQs.length ? Math.round((uCorrect / uQs.length) * 100) : 0;
+        return `
+          <div class="rounded-xl border border-slate-700/70 bg-slate-900/70 p-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-200">${UNIT_LABELS[u]}</span>
+              <span class="text-sky-300">${uCorrect}/${uQs.length} (${uPct}%)</span>
+            </div>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full ${uPct >= 80 ? 'bg-emerald-400' : uPct >= 50 ? 'bg-sky-400' : 'bg-rose-400'}" style="width: ${uPct}%;"></div>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-400">المُجاب عليها: ${uAnswered} من ${uQs.length}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTabs();
+      renderResults();
+      renderQuestions();
+    }
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      if (state.shuffled) {
+        state.order = QUESTIONS.map(q => q.id);
+        state.shuffled = false;
+      } else {
+        const arr = QUESTIONS.map(q => q.id);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.order = arr;
+        state.shuffled = true;
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-show-results').addEventListener('click', () => {
+      state.showResults = true;
+      renderResults();
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('btn-close-results').addEventListener('click', () => {
+      state.showResults = false;
+      renderResults();
+    });
+
+    document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+      state.filter = 'Wrong';
+      saveState();
+      renderAll();
+      document.getElementById('questions-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.answers = {};
+      state.showResults = false;
+      state.filter = 'All';
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
